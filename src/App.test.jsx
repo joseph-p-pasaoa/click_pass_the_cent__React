@@ -1,11 +1,68 @@
 import React from 'react';
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
-afterEach(cleanup);
+const view = () => {
+  const { container } = render(<App />);
+  const find = (selector) => container.querySelector(selector);
+  return {
+    find,
+    score: () => find('#score').textContent,
+    message: () => find('p.msg').textContent,
+    click: (selector, times = 1) => {
+      for (let i = 0; i < times; i++) fireEvent.click(find(selector));
+    }
+  };
+};
 
-it('renders without crashing', () => {
-  render(<App />);
-  expect(screen.getByText('All systems go. Click for credits!')).toBeDefined();
+describe('App', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it('starts at zero credits', () => {
+    const game = view();
+    expect(game.score()).toBe('0');
+    expect(game.message()).toBe('All systems go. Click for credits!');
+  });
+
+  it('drains one credit each second', () => {
+    const game = view();
+    game.click('#btnGo', 5);
+    // One act() per tick: ticks inside a single act() are batched together.
+    for (let second = 0; second < 3; second++) {
+      act(() => vi.advanceTimersByTime(1000));
+    }
+    expect(game.score()).toBe('2');
+  });
+
+  it('denies a boost for two seconds without ten credits', () => {
+    const game = view();
+    game.click('#btnBoost');
+    expect(game.message()).toBe('Not enough credits. Boost DENIED.');
+    act(() => vi.advanceTimersByTime(2000));
+    expect(game.message()).toBe('All systems go. Click for credits!');
+  });
+
+  it('spends ten credits to raise the click value', () => {
+    const game = view();
+    game.click('#btnGo', 12);
+    game.click('#btnBoost');
+    expect(game.score()).toBe('2');
+    expect(game.find('#btnGo').textContent).toBe('+2 credits');
+  });
+
+  it('shows the victory screen at 100 credits and resets', () => {
+    const game = view();
+    game.click('#btnGo', 100);
+    expect(game.find('h2').textContent).toBe('Victory!');
+    game.click('#btnReset');
+    expect(game.score()).toBe('0');
+  });
 });
