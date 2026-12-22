@@ -2,18 +2,10 @@
   "name": "click_pass_the_cent__react",
   "version": "1.0.0",
   "private": true,
+  "author": "Joseph P. Pasaoa",
+  "homepage": "https://clickpassthecent.netlify.app/",
   "engines": {
     "node": ">=24"
-  },
-  "dependencies": {
-    "react": "^16.14.0",
-    "react-dom": "^16.14.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
-    "jsdom": "^31.3.0",
-    "vite": "^8.4.5",
-    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "vite",
@@ -21,6 +13,16 @@
     "preview": "vite preview",
     "test": "vitest run"
   },
-  "author": "Joseph P. Pasaoa",
-  "homepage": "https://clickpassthecent.netlify.app/"
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
 }
