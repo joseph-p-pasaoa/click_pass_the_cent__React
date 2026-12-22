@@ -65,4 +65,15 @@ describe('App', () => {
     game.click('#btnReset');
     expect(game.score()).toBe('0');
   });
+
+  it('greys out the boost button when credits drain below ten after a reset', () => {
+    const game = view();
+    game.click('#btnGo', 100);
+    game.click('#btnReset');
+    game.click('#btnGo', 10);
+    expect(game.find('#btnBoost').style.cursor).toBe('pointer');
+    act(() => vi.advanceTimersByTime(1000));
+    expect(game.score()).toBe('9');
+    expect(game.find('#btnBoost').style.cursor).toBe('not-allowed');
+  });
 });
