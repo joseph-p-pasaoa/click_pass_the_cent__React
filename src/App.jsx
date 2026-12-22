@@ -84,7 +84,7 @@ class App extends React.Component {
       this.setState({
           credits: this.state.credits - 10,
           clickValue: this.state.clickValue + 1,
-          boostsActive: this.boostsActive + 1,
+          boostsActive: this.state.boostsActive + 1,
           cursorOnBoost: this.state.credits - 10 >= 10 ? 'pointer' : 'not-allowed',
           btnBoostFill: this.state.credits - 10 >= 10 ? this.styles.btnBoostOn : this.styles.btnBoostOff,
           btnBoostBorder: this.state.credits - 10 >= 10 ? 'orange' : '#333',
