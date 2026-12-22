@@ -8,26 +8,37 @@ The user has two buttons to interact with, the primary points increment button a
 
 Future features include a persistent scoreboard, time-randomized obstacles, and more interactive feedback.
 
+**Play it:** [clickpassthecent.netlify.app](https://clickpassthecent.netlify.app/)
+
 ---
 
 ![Click, Pass the Cent screen capture](./readme/screencap.png)
 
 
+## Project History
+
+I wrote this game in 2019. In 2026 I updated its tooling: Create React App became Vite, React 16 became React 19, and Node 12 became Node 24. I also added tests and CI, and fixed two boost bugs. The game design, logic and styles are otherwise the originals.
+
+The original code is at the [`original-2019`](https://github.com/joseph-p-pasaoa/click_pass_the_cent__React/tree/original-2019) tag.
+
+
 ## Technologies Used
-+ React 16.12.0
-+ Node.js 12.13.1
-+ JavaScript ES5+
++ React 19
++ Node.js 24
++ Vite and Vitest
++ JavaScript (ES2015+)
 + HTML5
 + CSS3
 
 ## Setup
 
-+ To run **CLICK, PASS THE CENT** locally, install the React app locally using npm:
++ To run **CLICK, PASS THE CENT** locally, use Node 24 or later and npm:
   ```
   $ npm install
   $ npm start
   ```
 + The app will be found in your browser at [http://localhost:11234/](http://localhost:11234/)
++ Run the tests with `npm test`
 
 ## Features
 
