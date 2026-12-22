@@ -38,22 +38,24 @@ class App extends React.Component {
       cursorOnBoost: 'not-allowed',
       btnBoostFill: this.styles.btnBoostOff,
       btnBoostBorder: '#333',
-      drain: setInterval(() => {
-        if (this.state.credits > 0) {
-          this.setState({
-              credits: this.state.credits - 1,
-              cursorOnBoost: this.state.credits - 1 >= 10 ? 'pointer' : 'not-allowed',
-              btnBoostFill: this.state.credits - 1 >= 10 ? this.styles.btnBoostOn : this.styles.btnBoostOff,
-              btnBoostBorder: this.state.credits - 1 >= 10 ? 'orange' : '#333'
-          });
-        }
-      }, 1000),
+      drain: setInterval(this.drainCredit, 1000),
       statNumClicks: 0,
       statNumBoosts: 0,
       statStartTime: Date.now(),
       statTimeToWin: null
     };
     this.state = this.initialState;
+  }
+
+  drainCredit = () => {
+    if (this.state.credits > 0) {
+      this.setState({
+          credits: this.state.credits - 1,
+          cursorOnBoost: this.state.credits - 1 >= 10 ? 'pointer' : 'not-allowed',
+          btnBoostFill: this.state.credits - 1 >= 10 ? this.styles.btnBoostOn : this.styles.btnBoostOff,
+          btnBoostBorder: this.state.credits - 1 >= 10 ? 'orange' : '#333'
+      });
+    }
   }
 
   calcLuminosity = () => {
@@ -96,13 +98,7 @@ class App extends React.Component {
   hanClickReset = () => {
     this.setState(this.initialState);
     this.setState({
-        drain: setInterval(() => {
-          if (this.state.credits > 0) {
-            this.setState({
-                credits: this.state.credits - 1
-            });
-          }
-        }, 1000),
+        drain: setInterval(this.drainCredit, 1000),
         statStartTime: Date.now()
     });
   }
